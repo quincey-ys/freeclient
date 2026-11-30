@@ -55,8 +55,8 @@ public abstract class ClientModule {
             onEnable();
             this.enabled = true;
         } else {
-            onDisable();
             this.enabled = false;
+            onDisable();
         }
     }
 
