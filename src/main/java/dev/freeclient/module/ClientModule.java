@@ -43,9 +43,13 @@ public abstract class ClientModule {
 
     public final void setEnabled(boolean enabled) {
         if (this.enabled == enabled) return;
-        this.enabled = enabled;
-        if (enabled) onEnable();
-        else onDisable();
+        if (enabled) {
+            onEnable();
+            this.enabled = true;
+        } else {
+            onDisable();
+            this.enabled = false;
+        }
     }
 
     public final void toggle() { setEnabled(!enabled); }
