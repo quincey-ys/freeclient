@@ -1,6 +1,7 @@
 package dev.freeclient.module;
 
 import net.minecraft.client.Minecraft;
+import org.lwjgl.glfw.GLFW;
 import dev.freeclient.setting.Setting;
 
 import java.util.Collection;
@@ -31,7 +32,7 @@ public abstract class ClientModule {
     public final boolean isEnabled() { return enabled; }
     public final int keyCode() { return keyCode; }
     public final void setKeyCode(int keyCode) {
-        if (keyCode < -1 || keyCode > 348) throw new IllegalArgumentException("Key code out of range");
+        if (keyCode < -1 || keyCode > GLFW.GLFW_KEY_LAST) throw new IllegalArgumentException("Key code out of range");
         this.keyCode = keyCode;
     }
 
