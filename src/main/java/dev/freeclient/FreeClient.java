@@ -3,6 +3,7 @@ package dev.freeclient;
 import dev.freeclient.config.ConfigManager;
 import dev.freeclient.input.KeybindManager;
 import dev.freeclient.module.ModuleRegistry;
+import dev.freeclient.render.RenderManager;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -16,6 +17,7 @@ public final class FreeClient implements ClientModInitializer {
     private static ModuleRegistry modules;
     private static ConfigManager config;
     private static KeybindManager keybinds;
+    private static RenderManager renderManager;
 
     @Override
     public void onInitializeClient() {
@@ -25,6 +27,7 @@ public final class FreeClient implements ClientModInitializer {
         config = new ConfigManager();
         config.load(modules);
         keybinds = new KeybindManager();
+        renderManager = new RenderManager();
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             modules.tick(client);
@@ -43,5 +46,10 @@ public final class FreeClient implements ClientModInitializer {
     public static ConfigManager config() {
         if (config == null) throw new IllegalStateException("FreeClient has not been initialized yet");
         return config;
+    }
+
+    public static RenderManager renderManager() {
+        if (renderManager == null) throw new IllegalStateException("FreeClient has not been initialized yet");
+        return renderManager;
     }
 }
