@@ -26,12 +26,10 @@ public final class EventBus {
                 listeners.computeIfAbsent(eventType, ignored -> new CopyOnWriteArrayList<>());
         eventListeners.add(adapter);
 
-        return () -> {
-            eventListeners.remove(adapter);
-            if (eventListeners.isEmpty()) {
-                listeners.remove(eventType, eventListeners);
-            }
-        };
+        return () -> listeners.computeIfPresent(eventType, (type, current) -> {
+            current.remove(adapter);
+            return current.isEmpty() ? null : current;
+        });
     }
 
     public <E> void post(E event) {
