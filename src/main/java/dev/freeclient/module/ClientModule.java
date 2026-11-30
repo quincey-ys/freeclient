@@ -14,6 +14,7 @@ public abstract class ClientModule {
     private final String name;
     private final ModuleCategory category;
     private boolean enabled;
+    private int keyCode = -1;
     private final Map<String, Setting<?>> settings = new LinkedHashMap<>();
 
     protected ClientModule(String id, String name, ModuleCategory category) {
@@ -28,6 +29,11 @@ public abstract class ClientModule {
     public final String name() { return name; }
     public final ModuleCategory category() { return category; }
     public final boolean isEnabled() { return enabled; }
+    public final int keyCode() { return keyCode; }
+    public final void setKeyCode(int keyCode) {
+        if (keyCode < -1 || keyCode > 348) throw new IllegalArgumentException("Key code out of range");
+        this.keyCode = keyCode;
+    }
 
     public final void addSetting(Setting<?> setting) {
         if (setting == null) throw new IllegalArgumentException("Setting cannot be null");
