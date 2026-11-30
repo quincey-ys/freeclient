@@ -79,6 +79,7 @@ public final class ConfigManager {
         for (ClientModule module : registry.all()) {
             JsonObject saved = new JsonObject();
             saved.addProperty("enabled", module.isEnabled());
+            saved.addProperty("keyCode", module.keyCode());
             JsonObject settings = new JsonObject();
             for (Setting<?> setting : module.settings()) {
                 settings.add(setting.id(), encode(setting));
