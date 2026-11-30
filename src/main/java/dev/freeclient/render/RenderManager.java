@@ -1,5 +1,6 @@
 package dev.freeclient.render;
 
+import dev.freeclient.FreeClient;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
@@ -32,7 +33,7 @@ public final class RenderManager {
             throw new IllegalArgumentException("HUD element cannot be null");
         }
 
-        Identifier id = Identifier.fromNamespaceAndPath("freeclient", path);
+        Identifier id = Identifier.fromNamespaceAndPath(FreeClient.MOD_ID, path);
         if (!registeredHudElements.add(id)) {
             throw new IllegalArgumentException("Duplicate HUD element id: " + id);
         }
