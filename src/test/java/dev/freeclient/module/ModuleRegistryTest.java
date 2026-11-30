@@ -26,12 +26,45 @@ class ModuleRegistryTest {
     }
 
     @Test
+    void moduleStaysDisabledWhenDisableCallbackThrows() {
+        ModuleRegistry registry = new ModuleRegistry();
+        DisableFailureModule module = new DisableFailureModule();
+        registry.register(module);
+        module.setEnabled(true);
+
+        registry.tick(null);
+        assertFalse(module.isEnabled());
+
+        registry.tick(null);
+        assertEquals(1, module.ticks);
+    }
+
+    @Test
     void registrationRejectsDuplicateIds() {
         ModuleRegistry registry = new ModuleRegistry();
         registry.register(new TestModule("same", false));
 
         assertThrows(IllegalArgumentException.class,
                 () -> registry.register(new TestModule("same", false)));
+    }
+
+    private static final class DisableFailureModule extends ClientModule {
+        private int ticks;
+
+        private DisableFailureModule() {
+            super("disable-failure", "Disable failure", ModuleCategory.UTILITY);
+        }
+
+        @Override
+        protected void onTick(Minecraft client) {
+            ticks++;
+            throw new IllegalStateException("tick failure");
+        }
+
+        @Override
+        protected void onDisable() {
+            throw new IllegalStateException("cleanup failure");
+        }
     }
 
     private static final class TestModule extends ClientModule {
