@@ -45,7 +45,8 @@ public final class ConfigManager {
                     ? root.getAsJsonObject("modules") : new JsonObject();
 
             for (ClientModule module : registry.all()) {
-                if (!modules.has(module.id()) || !modules.get(module.id()).isJsonObject()) continue;
+                try {
+                    if (!modules.has(module.id()) || !modules.get(module.id()).isJsonObject()) continue;
                 JsonObject saved = modules.getAsJsonObject(module.id());
                 if (saved.has("keyCode") && saved.get("keyCode").isJsonPrimitive()
                         && saved.get("keyCode").getAsJsonPrimitive().isNumber()) {
@@ -66,9 +67,12 @@ public final class ConfigManager {
                         }
                     }
                 }
-                if (saved.has("enabled") && saved.get("enabled").isJsonPrimitive()
-                        && saved.get("enabled").getAsJsonPrimitive().isBoolean()) {
-                    module.setEnabled(saved.get("enabled").getAsBoolean());
+                    if (saved.has("enabled") && saved.get("enabled").isJsonPrimitive()
+                            && saved.get("enabled").getAsJsonPrimitive().isBoolean()) {
+                        module.setEnabled(saved.get("enabled").getAsBoolean());
+                    }
+                } catch (RuntimeException moduleFailure) {
+                    FreeClient.LOGGER.warn("Could not fully restore saved state for module {}", module.id(), moduleFailure);
                 }
             }
         } catch (IOException | RuntimeException exception) {
