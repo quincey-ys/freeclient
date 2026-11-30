@@ -33,6 +33,6 @@ jobs:
       - name: Upload remapped JAR
         uses: actions/upload-artifact@v4
         with:
-          name: freeclient-\${{ github.sha }}
+          name: freeclient-${{ github.sha }}
           path: build/libs/*[0-9].jar
           if-no-files-found: error
