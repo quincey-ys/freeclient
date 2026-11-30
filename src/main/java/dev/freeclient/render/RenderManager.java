@@ -57,7 +57,7 @@ public final class RenderManager {
             return false;
         }
 
-        Identifier id = Identifier.fromNamespaceAndPath("freeclient", path);
+        Identifier id = Identifier.fromNamespaceAndPath(FreeClient.MOD_ID, path);
         if (!registeredHudElements.remove(id)) {
             return false;
         }
