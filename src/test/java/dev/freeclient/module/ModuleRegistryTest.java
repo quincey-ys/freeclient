@@ -40,6 +40,17 @@ class ModuleRegistryTest {
     }
 
     @Test
+    void defaultsRegisterAutoSprintDisabled() {
+        ModuleRegistry registry = new ModuleRegistry();
+        registry.registerDefaults();
+
+        ClientModule autoSprint = registry.get("auto_sprint");
+        assertNotNull(autoSprint);
+        assertEquals(ModuleCategory.PLAYER, autoSprint.category());
+        assertFalse(autoSprint.isEnabled());
+    }
+
+    @Test
     void registrationRejectsDuplicateIds() {
         ModuleRegistry registry = new ModuleRegistry();
         registry.register(new TestModule("same", false));
