@@ -32,6 +32,7 @@ The production remapped JAR is written to `build/libs/`. The development JAR car
 - Client task scheduler with FIFO execution, cross-thread submission, per-tick work limits, and task failure isolation.
 - HUD rendering registration manager built on Fabric's `HudElementRegistry`, with duplicate-safe layer IDs and explicit removal.
 - Module categories and a duplicate-safe module registry.
+- Single-player-only Auto Sprint module, registered disabled by default.
 - Enable/disable lifecycle for modules.
 - Typed Boolean, numeric, and mode settings.
 - Module keybinds with edge-triggered keyboard polling (no repeat while held).
@@ -41,7 +42,7 @@ The production remapped JAR is written to `build/libs/`. The development JAR car
 - Runtime tick failures are isolated to the failing module, which is disabled without interrupting other modules.
 - JUnit 5 coverage for typed settings, event dispatch and subscriptions, scheduler ordering and limits, config persistence and per-module restore isolation, duplicate module registration, and module failure isolation.
 
-No gameplay modules are enabled or registered by default. Each feature will be added deliberately, with single-player behavior and safe state handling.
+Modules are registered disabled by default. Gameplay automation is restricted to an active integrated single-player world, with safe state handling.
 
 ## Project scope
 
