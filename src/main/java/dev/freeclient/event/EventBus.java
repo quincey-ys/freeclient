@@ -22,9 +22,12 @@ public final class EventBus {
         Objects.requireNonNull(listener, "listener");
 
         Consumer<Object> adapter = event -> listener.accept(eventType.cast(event));
-        CopyOnWriteArrayList<Consumer<Object>> eventListeners =
-                listeners.computeIfAbsent(eventType, ignored -> new CopyOnWriteArrayList<>());
-        eventListeners.add(adapter);
+        CopyOnWriteArrayList<Consumer<Object>> eventListeners = listeners.compute(eventType, (type, current) -> {
+            CopyOnWriteArrayList<Consumer<Object>> target =
+                    current == null ? new CopyOnWriteArrayList<>() : current;
+            target.add(adapter);
+            return target;
+        });
 
         return () -> listeners.computeIfPresent(eventType, (type, current) -> {
             current.remove(adapter);
