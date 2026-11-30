@@ -37,6 +37,10 @@ public final class ConfigManager {
             JsonElement rootElement = JsonParser.parseString(Files.readString(configFile, StandardCharsets.UTF_8));
             if (!rootElement.isJsonObject()) throw new IllegalStateException("Config root must be a JSON object");
             JsonObject root = rootElement.getAsJsonObject();
+            if (root.has("schemaVersion") && root.get("schemaVersion").getAsInt() != 1) {
+                FreeClient.LOGGER.warn("Unsupported FreeClient config schema in {}", configFile);
+                return;
+            }
             JsonObject modules = root.has("modules") && root.get("modules").isJsonObject()
                     ? root.getAsJsonObject("modules") : new JsonObject();
 
