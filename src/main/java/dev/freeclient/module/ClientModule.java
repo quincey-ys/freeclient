@@ -8,6 +8,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Objects;
 
 /** Base lifecycle for opt-in client-side features. */
 public abstract class ClientModule {
@@ -23,7 +24,7 @@ public abstract class ClientModule {
         if (name == null || name.isBlank()) throw new IllegalArgumentException("Module name cannot be blank");
         this.id = id;
         this.name = name;
-        this.category = category;
+        this.category = Objects.requireNonNull(category, "category");
     }
 
     public final String id() { return id; }
