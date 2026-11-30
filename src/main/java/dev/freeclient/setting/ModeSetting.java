@@ -25,9 +25,15 @@ public final class ModeSetting extends Setting<String> {
         return value;
     }
 
-    private record ValidatedOptions(List<String> values) {
+    private static final class ValidatedOptions {
+        private final List<String> values;
+
         private ValidatedOptions(List<String> source) {
-            this(validate(source));
+            this.values = validate(source);
+        }
+
+        private List<String> values() {
+            return values;
         }
 
         private static List<String> validate(List<String> source) {
