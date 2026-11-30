@@ -24,7 +24,8 @@ public final class KeybindManager {
                 continue;
             }
 
-            boolean down = focused && GLFW.glfwGetKey(window, keyCode) == GLFW.GLFW_PRESS;
+            boolean down = focused && client.screen == null
+                    && GLFW.glfwGetKey(window, keyCode) == GLFW.GLFW_PRESS;
             boolean previouslyDown = wasDown.getOrDefault(module.id(), false);
             if (down && !previouslyDown) {
                 module.toggle();
