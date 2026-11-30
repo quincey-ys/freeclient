@@ -31,6 +31,9 @@ The production remapped JAR is written to `build/libs/`. The development JAR car
 - Module categories and a duplicate-safe module registry.
 - Enable/disable lifecycle for modules.
 - Typed Boolean, numeric, and mode settings.
+- Module keybinds with edge-triggered keyboard polling (no repeat while held).
+- JSON configuration at `config/freeclient.json`, including enabled states, keybinds, and settings.
+- Atomic config replacement to reduce the chance of a partially written file.
 - Settings can be registered and retrieved by modules.
 
 No gameplay modules are enabled or registered by default. Each feature will be added deliberately, with single-player behavior and safe state handling.
