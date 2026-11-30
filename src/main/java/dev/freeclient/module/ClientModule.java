@@ -1,6 +1,12 @@
 package dev.freeclient.module;
 
 import net.minecraft.client.Minecraft;
+import dev.freeclient.setting.Setting;
+
+import java.util.Collection;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /** Base lifecycle for opt-in client-side features. */
 public abstract class ClientModule {
@@ -8,6 +14,7 @@ public abstract class ClientModule {
     private final String name;
     private final ModuleCategory category;
     private boolean enabled;
+    private final Map<String, Setting<?>> settings = new LinkedHashMap<>();
 
     protected ClientModule(String id, String name, ModuleCategory category) {
         if (id == null || id.isBlank()) throw new IllegalArgumentException("Module id cannot be blank");
@@ -21,6 +28,18 @@ public abstract class ClientModule {
     public final String name() { return name; }
     public final ModuleCategory category() { return category; }
     public final boolean isEnabled() { return enabled; }
+
+    public final void addSetting(Setting<?> setting) {
+        if (setting == null) throw new IllegalArgumentException("Setting cannot be null");
+        if (settings.putIfAbsent(setting.id(), setting) != null) {
+            throw new IllegalArgumentException("Duplicate setting id in module " + id + ": " + setting.id());
+        }
+    }
+
+    public final Setting<?> setting(String id) { return settings.get(id); }
+    public final Collection<Setting<?>> settings() {
+        return Collections.unmodifiableCollection(settings.values());
+    }
 
     public final void setEnabled(boolean enabled) {
         if (this.enabled == enabled) return;
