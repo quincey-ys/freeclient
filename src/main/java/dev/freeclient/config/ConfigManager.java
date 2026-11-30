@@ -51,14 +51,15 @@ public final class ConfigManager {
                         FreeClient.LOGGER.warn("Ignoring invalid keybind for module {}", module.id(), exception);
                     }
                 }
-                if (!saved.has("settings") || !saved.get("settings").isJsonObject()) continue;
-                JsonObject settings = saved.getAsJsonObject("settings");
-                for (Setting<?> setting : module.settings()) {
-                    if (!settings.has(setting.id())) continue;
-                    try {
-                        apply(setting, settings.get(setting.id()));
-                    } catch (RuntimeException exception) {
-                        FreeClient.LOGGER.warn("Ignoring invalid value for setting {}.{}", module.id(), setting.id(), exception);
+                if (saved.has("settings") && saved.get("settings").isJsonObject()) {
+                    JsonObject settings = saved.getAsJsonObject("settings");
+                    for (Setting<?> setting : module.settings()) {
+                        if (!settings.has(setting.id())) continue;
+                        try {
+                            apply(setting, settings.get(setting.id()));
+                        } catch (RuntimeException exception) {
+                            FreeClient.LOGGER.warn("Ignoring invalid value for setting {}.{}", module.id(), setting.id(), exception);
+                        }
                     }
                 }
                 if (saved.has("enabled") && saved.get("enabled").isJsonPrimitive()
