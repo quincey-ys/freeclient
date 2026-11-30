@@ -39,7 +39,7 @@ The production remapped JAR is written to `build/libs/`. The development JAR car
 - Atomic config replacement to reduce the chance of a partially written file.
 - Settings can be registered and retrieved by modules.
 - Runtime tick failures are isolated to the failing module, which is disabled without interrupting other modules.
-- JUnit 5 coverage for typed settings, event dispatch and subscriptions, scheduler ordering and limits, duplicate module registration, and module failure isolation.
+- JUnit 5 coverage for typed settings, event dispatch and subscriptions, scheduler ordering and limits, config persistence and per-module restore isolation, duplicate module registration, and module failure isolation.
 
 No gameplay modules are enabled or registered by default. Each feature will be added deliberately, with single-player behavior and safe state handling.
 
