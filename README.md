@@ -13,7 +13,7 @@ FreeClient is a client-side Fabric utility mod for Minecraft Java Edition 1.21.1
 
 ## Build
 
-The GitHub Actions workflow builds the remapped mod on pushes and pull requests.
+The GitHub Actions workflow builds the remapped mod and runs the unit tests on pushes and pull requests.
 
 With Gradle 8.14.3 and JDK 21 installed locally:
 
@@ -35,6 +35,8 @@ The production remapped JAR is written to `build/libs/`. The development JAR car
 - JSON configuration at `config/freeclient.json`, including enabled states, keybinds, and settings.
 - Atomic config replacement to reduce the chance of a partially written file.
 - Settings can be registered and retrieved by modules.
+- Runtime tick failures are isolated to the failing module, which is disabled without interrupting other modules.
+- JUnit 5 coverage for typed settings, duplicate module registration, and module failure isolation.
 
 No gameplay modules are enabled or registered by default. Each feature will be added deliberately, with single-player behavior and safe state handling.
 
