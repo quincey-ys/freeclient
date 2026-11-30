@@ -1,6 +1,7 @@
 package dev.freeclient.module;
 
 import dev.freeclient.FreeClient;
+import dev.freeclient.module.modules.AutoSprintModule;
 import net.minecraft.client.Minecraft;
 
 import java.util.ArrayList;
@@ -51,5 +52,7 @@ public final class ModuleRegistry {
     }
 
     /** No default modules are enabled until their behavior is explicitly specified. */
-    public void registerDefaults() { }
+    public void registerDefaults() {
+        register(new AutoSprintModule());
+    }
 }
