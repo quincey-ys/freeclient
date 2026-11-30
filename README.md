@@ -1,19 +1,40 @@
 # FreeClient
 
-A client-side Fabric utility mod for Minecraft Java Edition 1.21.11, intended for single-player worlds.
+FreeClient is a client-side Fabric utility mod for Minecraft Java Edition 1.21.11, intended for single-player worlds.
 
-## Development
+## Development environment
 
 - Java 21
 - Minecraft 1.21.11
 - Fabric Loader 0.18.0+
 - Fabric API 0.141.1+1.21.11
 - Official Mojang mappings
+- Fabric Loom remap plugin
 
-Open the project in IntelliJ IDEA and use the Gradle tasks `runClient` and `build`.
+## Build
 
-The production remapped JAR is written to `build/libs/`.
+The GitHub Actions workflow builds the remapped mod on pushes and pull requests.
 
-## Scope
+With Gradle 8.14.3 and JDK 21 installed locally:
 
-FreeClient is a conventional Fabric mod. It does not inject into the game process, load native libraries, or manipulate other processes. Features are implemented through supported client-side APIs and are intended for single-player use.
+```powershell
+gradle --no-daemon clean build
+gradle runClient
+```
+
+The production remapped JAR is written to `build/libs/`. The development JAR carries the `-dev` classifier.
+
+## Current foundation
+
+- Client-only Fabric entry point.
+- Client tick event registration.
+- Module categories and a duplicate-safe module registry.
+- Enable/disable lifecycle for modules.
+- Typed Boolean, numeric, and mode settings.
+- Settings can be registered and retrieved by modules.
+
+No gameplay modules are enabled or registered by default. Each feature will be added deliberately, with single-player behavior and safe state handling.
+
+## Project scope
+
+FreeClient is a conventional Fabric mod. It does not inject into the game process, load native libraries, or manipulate other processes. Features use supported client-side APIs and are intended for single-player use.
