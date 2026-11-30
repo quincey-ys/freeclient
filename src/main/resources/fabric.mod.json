@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "freeclient",
+  "version": "${version}",
+  "name": "FreeClient",
+  "description": "A single-player focused client-side utility mod.",
+  "authors": ["quincey-ys"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.freeclient.FreeClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": ">=0.141.1"
+  }
+}
