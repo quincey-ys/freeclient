@@ -12,7 +12,8 @@ import java.util.Map;
 public final class KeybindManager {
     private final Map<String, Boolean> wasDown = new HashMap<>();
 
-    public void tick(Minecraft client, ModuleRegistry modules) {
+    public boolean tick(Minecraft client, ModuleRegistry modules) {
+        boolean changed = false;
         long window = client.getWindow().getWindow();
         boolean focused = GLFW.glfwGetWindowAttrib(window, GLFW.GLFW_FOCUSED) == GLFW.GLFW_TRUE;
 
@@ -25,8 +26,12 @@ public final class KeybindManager {
 
             boolean down = focused && GLFW.glfwGetKey(window, keyCode) == GLFW.GLFW_PRESS;
             boolean previouslyDown = wasDown.getOrDefault(module.id(), false);
-            if (down && !previouslyDown) module.toggle();
+            if (down && !previouslyDown) {
+                module.toggle();
+                changed = true;
+            }
             wasDown.put(module.id(), down);
         }
+        return changed;
     }
 }
