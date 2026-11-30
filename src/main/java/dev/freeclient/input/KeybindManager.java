@@ -5,12 +5,9 @@ import dev.freeclient.module.ModuleRegistry;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.glfw.GLFW;
 
-import java.util.HashMap;
-import java.util.Map;
-
 /** Edge-triggered GLFW key polling. A held key toggles a module only once. */
 public final class KeybindManager {
-    private final Map<String, Boolean> wasDown = new HashMap<>();
+    private final KeyPressTracker tracker = new KeyPressTracker();
 
     public boolean tick(Minecraft client, ModuleRegistry modules) {
         boolean changed = false;
@@ -20,22 +17,16 @@ public final class KeybindManager {
 
         for (ClientModule module : modules.all()) {
             int keyCode = module.keyCode();
-            if (keyCode < 0) {
-                wasDown.put(module.id(), false);
-                continue;
-            }
-
-            boolean physicallyDown = focused
+            boolean physicallyDown = keyCode >= 0
+                    && focused
                     && GLFW.glfwGetKey(window, keyCode) == GLFW.GLFW_PRESS;
-            boolean previouslyDown = wasDown.getOrDefault(module.id(), false);
 
-            // Track physical state even with a screen open, so closing a screen
-            // while a key is held cannot create a synthetic key-press edge.
-            if (physicallyDown && !previouslyDown && !screenOpen) {
+            // Always record physical state, even while a screen is open.
+            // Closing a screen while a key is held must not create a new edge.
+            if (tracker.update(module.id(), physicallyDown, focused && !screenOpen)) {
                 module.toggle();
                 changed = true;
             }
-            wasDown.put(module.id(), physicallyDown);
         }
         return changed;
     }
