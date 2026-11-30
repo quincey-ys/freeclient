@@ -43,6 +43,14 @@ public final class ConfigManager {
             for (ClientModule module : registry.all()) {
                 if (!modules.has(module.id()) || !modules.get(module.id()).isJsonObject()) continue;
                 JsonObject saved = modules.getAsJsonObject(module.id());
+                if (saved.has("keyCode") && saved.get("keyCode").isJsonPrimitive()
+                        && saved.get("keyCode").getAsJsonPrimitive().isNumber()) {
+                    try {
+                        module.setKeyCode(saved.get("keyCode").getAsInt());
+                    } catch (RuntimeException exception) {
+                        FreeClient.LOGGER.warn("Ignoring invalid keybind for module {}", module.id(), exception);
+                    }
+                }
                 if (saved.has("enabled") && saved.get("enabled").isJsonPrimitive()
                         && saved.get("enabled").getAsJsonPrimitive().isBoolean()) {
                     module.setEnabled(saved.get("enabled").getAsBoolean());
