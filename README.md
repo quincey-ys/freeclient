@@ -28,6 +28,7 @@ The production remapped JAR is written to `build/libs/`. The development JAR car
 
 - Client-only Fabric entry point.
 - Client tick event registration.
+- HUD rendering registration manager built on Fabric's `HudElementRegistry`, with duplicate-safe layer IDs and explicit removal.
 - Module categories and a duplicate-safe module registry.
 - Enable/disable lifecycle for modules.
 - Typed Boolean, numeric, and mode settings.
