@@ -16,6 +16,7 @@ public final class KeybindManager {
         boolean changed = false;
         long window = client.getWindow().getWindow();
         boolean focused = GLFW.glfwGetWindowAttrib(window, GLFW.GLFW_FOCUSED) == GLFW.GLFW_TRUE;
+        boolean screenOpen = client.screen != null;
 
         for (ClientModule module : modules.all()) {
             int keyCode = module.keyCode();
@@ -24,14 +25,17 @@ public final class KeybindManager {
                 continue;
             }
 
-            boolean down = focused && client.screen == null
+            boolean physicallyDown = focused
                     && GLFW.glfwGetKey(window, keyCode) == GLFW.GLFW_PRESS;
             boolean previouslyDown = wasDown.getOrDefault(module.id(), false);
-            if (down && !previouslyDown) {
+
+            // Track physical state even with a screen open, so closing a screen
+            // while a key is held cannot create a synthetic key-press edge.
+            if (physicallyDown && !previouslyDown && !screenOpen) {
                 module.toggle();
                 changed = true;
             }
-            wasDown.put(module.id(), down);
+            wasDown.put(module.id(), physicallyDown);
         }
         return changed;
     }
