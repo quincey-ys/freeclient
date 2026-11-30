@@ -101,7 +101,7 @@ public final class ConfigManager {
     }
 
     private static JsonElement encode(Setting<?> setting) {
-        if (setting instanceof BooleanSetting value) return com.google.gson.JsonPrimitive.TRUE.deepCopy().getAsJsonPrimitive().deepCopy().getAsJsonPrimitive() == null ? null : new com.google.gson.JsonPrimitive(value.get());
+        if (setting instanceof BooleanSetting value) return new com.google.gson.JsonPrimitive(value.get());
         if (setting instanceof NumberSetting value) return new com.google.gson.JsonPrimitive(value.get());
         if (setting instanceof ModeSetting value) return new com.google.gson.JsonPrimitive(value.get());
         throw new IllegalArgumentException("Unsupported setting type: " + setting.getClass().getName());
